@@ -895,27 +895,27 @@
                     <span class="category-count">6 ระบบ</span>
                 </div>
                 <div class="service-grid">
-                    <a href="https://cshos.moph.go.th/doctor_schedule/" target="_blank" class="service-card card-blue" data-network="cloud" data-keywords="ตารางเวรแพทย์ ตารางตรวจ แพทย์ หมอ doctor schedule">
+                    <a href="http://cshos.moph.go.th/doctor_schedule/" target="_blank" class="service-card card-blue" data-network="cloud" data-keywords="ตารางเวรแพทย์ ตารางตรวจ แพทย์ หมอ doctor schedule">
                         <span class="badge-network badge-cloud">Cloud</span>
                         <div class="icon-box ic-blue"><span class="material-symbols-outlined">calendar_month</span></div>
                         <h4>ตารางเวรแพทย์</h4>
                     </a>
-                    <a href="https://cshos.moph.go.th/csherp/duty-rosters" target="_blank" class="service-card card-orange" data-network="lan" data-keywords="ตารางเวร it oncall it-oncall คอมพิวเตอร์ เวรไอที">
+                    <a href="http://cshos.moph.go.th/csherp/duty-rosters" target="_blank" class="service-card card-orange" data-network="lan" data-keywords="ตารางเวร it oncall it-oncall คอมพิวเตอร์ เวรไอที">
                         <span class="badge-network badge-lan">LAN</span>
                         <div class="icon-box ic-orange"><span class="material-symbols-outlined">contact_phone</span></div>
                         <h4>ตารางเวรIT-Oncall</h4>
                     </a>
-                    <a href="https://cshos.moph.go.th/csherp/repairs/create?category=it" target="_blank" class="service-card card-purple" data-network="cloud" data-keywords="ระบบแจ้งซ่อมไอที แจ้งซ่อม แจ้งซ่อมคอม ซ่อมไอที คอมพิวเตอร์ it repair csherp">
+                    <a href="http://cshos.moph.go.th/csherp/repairs/create?category=it" target="_blank" class="service-card card-purple" data-network="cloud" data-keywords="ระบบแจ้งซ่อมไอที แจ้งซ่อม แจ้งซ่อมคอม ซ่อมไอที คอมพิวเตอร์ it repair csherp">
                         <span class="badge-network badge-cloud">Cloud</span>
                         <div class="icon-box ic-purple"><span class="material-symbols-outlined">home_repair_service</span></div>
                         <h4>แจ้งซ่อมไอที</h4>
                     </a>
-                    <a href="https://cshos.moph.go.th/csherp/repairs/create?category=maintenance" target="_blank" class="service-card card-green" data-network="cloud" data-keywords="แจ้งซ่อมช่าง ซ่อมช่าง แจ้งซ่อม ซ่อมบำรุง ช่าง ซ่อมอาคาร ประปา ไฟฟ้า maintenance csherp repair">
+                    <a href="http://cshos.moph.go.th/csherp/repairs/create?category=maintenance" target="_blank" class="service-card card-green" data-network="cloud" data-keywords="แจ้งซ่อมช่าง ซ่อมช่าง แจ้งซ่อม ซ่อมบำรุง ช่าง ซ่อมอาคาร ประปา ไฟฟ้า maintenance csherp repair">
                         <span class="badge-network badge-cloud">Cloud</span>
                         <div class="icon-box ic-green"><span class="material-symbols-outlined">handyman</span></div>
                         <h4>แจ้งซ่อมช่าง</h4>
                     </a>
-                    <a href="https://script.google.com/macros/s/AKfycbwSEdngNprw6H_zdAMj6O0qtCPLiV6xHkhmdDeGQjsi1Le2V_c7lBU9u8jq6jZ-uOl0gQ/exec" target="_blank" class="service-card card-rose" data-network="cloud" data-keywords="blood bank bloodbank คลังเลือด ธนาคารเลือด เลือด">
+                    <a href="http://script.google.com/macros/s/AKfycbwSEdngNprw6H_zdAMj6O0qtCPLiV6xHkhmdDeGQjsi1Le2V_c7lBU9u8jq6jZ-uOl0gQ/exec" target="_blank" class="service-card card-rose" data-network="cloud" data-keywords="blood bank bloodbank คลังเลือด ธนาคารเลือด เลือด">
                         <span class="badge-network badge-cloud">Cloud</span>
                         <div class="icon-box ic-rose"><span class="material-symbols-outlined">bloodtype</span></div>
                         <h4>BLOOD BANK</h4>
@@ -996,7 +996,7 @@
                         <div class="icon-box ic-teal"><span class="material-symbols-outlined">fingerprint</span></div>
                         <h4>สแกนเข้างาน</h4>
                     </a>
-                    <a href="https://cshos.moph.go.th/csherp/" target="_blank" class="service-card card-orange" data-network="lan" data-keywords="ข้อมูลบุคลากร ทะเบียนประวัติ เจ้าหน้าที่ รายชื่อ">
+                    <a href="http://cshos.moph.go.th/csherp/" target="_blank" class="service-card card-orange" data-network="lan" data-keywords="ข้อมูลบุคลากร ทะเบียนประวัติ เจ้าหน้าที่ รายชื่อ">
                         <span class="badge-network badge-lan">LAN</span>
                         <div class="icon-box ic-orange"><span class="material-symbols-outlined">groups</span></div>
                         <h4>ระบบบริหารทรัพยากรบุคคล</h4>
