@@ -256,7 +256,9 @@ class BloodAlcController extends Controller
 
         $validated['doc_k8'] = $request->input('doc_k8');
         $validated['doc_pher'] = $request->input('doc_pher');
-        $validated['doc_lab_send'] = $request->input('doc_lab_send');
+        if ($request->has('doc_lab_send')) {
+            $validated['doc_lab_send'] = $request->input('doc_lab_send');
+        }
 
         $record->update($validated);
 

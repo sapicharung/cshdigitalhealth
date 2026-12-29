@@ -1090,7 +1090,7 @@
                                     <span class="material-symbols-outlined sort-icon">unfold_more</span>
                                 </div>
                             </th>
-                            <th style="min-width: 215px; width: 215px; text-align: center; white-space: nowrap;">เอกสารประกอบ</th>
+                            <th style="min-width: 155px; width: 155px; text-align: center; white-space: nowrap;">เอกสารประกอบ</th>
                             <th class="th-sortable" onclick="sortTable(this, 'date_th')" style="width: 110px;" title="คลิกเพื่อเรียงตามวันที่ส่งตรวจ">
                                 <div class="th-content">
                                     <span class="th-label">วันที่ส่งตรวจ</span>
@@ -1168,9 +1168,6 @@
                                         </span>
                                         <span class="doc-tag {{ $r->doc_pher === 'มี' ? 'doc-has' : ($r->doc_pher === 'ไม่มี' ? 'doc-no' : 'doc-empty') }}" title="ใบ Pher">
                                             Pher: {{ $r->doc_pher ?: '-' }}
-                                        </span>
-                                        <span class="doc-tag {{ $r->doc_lab_send === 'มี' ? 'doc-has' : ($r->doc_lab_send === 'ไม่มี' ? 'doc-no' : 'doc-empty') }}" title="ใบนำส่งตรวจแล็บ">
-                                            แล็บ: {{ $r->doc_lab_send ?: '-' }}
                                         </span>
                                     </div>
                                 </td>
@@ -1377,10 +1374,10 @@
                             </div>
                         </div>
                         <div class="grid-layout grid-cols-3">
-                            <!-- เอกสาร 3 ชนิด -->
+                            <!-- เอกสาร 2 ชนิด -->
                             <div class="span-3" style="background: #f8fafc; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-color);">
                                 <label class="form-label" style="margin-bottom: 8px;">เอกสารประกอบการส่งตรวจ</label>
-                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
                                     <div>
                                         <small style="display: block; margin-bottom: 4px; font-weight: 600; color: #475569;">ใบ ค.8</small>
                                         <select name="doc_k8" id="add_doc_k8" class="input-control">
@@ -1392,14 +1389,6 @@
                                     <div>
                                         <small style="display: block; margin-bottom: 4px; font-weight: 600; color: #475569;">ใบ Pher</small>
                                         <select name="doc_pher" id="add_doc_pher" class="input-control">
-                                            <option value="" selected>-- ว่าง --</option>
-                                            <option value="มี">มี</option>
-                                            <option value="ไม่มี">ไม่มี</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <small style="display: block; margin-bottom: 4px; font-weight: 600; color: #475569;">ใบนำส่งตรวจแล็บ</small>
-                                        <select name="doc_lab_send" id="add_doc_lab_send" class="input-control">
                                             <option value="" selected>-- ว่าง --</option>
                                             <option value="มี">มี</option>
                                             <option value="ไม่มี">ไม่มี</option>
@@ -1625,10 +1614,10 @@
                             </div>
                         </div>
                         <div class="grid-layout grid-cols-3">
-                            <!-- เอกสาร 3 ชนิด -->
+                            <!-- เอกสาร 2 ชนิด -->
                             <div class="span-3" style="background: #f8fafc; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border-color);">
                                 <label class="form-label" style="margin-bottom: 8px;">เอกสารประกอบการส่งตรวจ</label>
-                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+                                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;">
                                     <div>
                                         <small style="display: block; margin-bottom: 4px; font-weight: 600; color: #475569;">ใบ ค.8</small>
                                         <select id="edit_doc_k8" name="doc_k8" class="input-control">
@@ -1640,14 +1629,6 @@
                                     <div>
                                         <small style="display: block; margin-bottom: 4px; font-weight: 600; color: #475569;">ใบ Pher</small>
                                         <select id="edit_doc_pher" name="doc_pher" class="input-control">
-                                            <option value="">-- ว่าง --</option>
-                                            <option value="มี">มี</option>
-                                            <option value="ไม่มี">ไม่มี</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <small style="display: block; margin-bottom: 4px; font-weight: 600; color: #475569;">ใบนำส่งตรวจแล็บ</small>
-                                        <select id="edit_doc_lab_send" name="doc_lab_send" class="input-control">
                                             <option value="">-- ว่าง --</option>
                                             <option value="มี">มี</option>
                                             <option value="ไม่มี">ไม่มี</option>
@@ -1972,8 +1953,6 @@
             if (dk) dk.value = '';
             const dp = document.getElementById('add_doc_pher');
             if (dp) dp.value = '';
-            const dl = document.getElementById('add_doc_lab_send');
-            if (dl) dl.value = '';
             document.getElementById('addModal').style.display = 'flex';
         }
         function closeAddModal() {
@@ -2012,7 +1991,6 @@
                     document.getElementById('edit_contact_phone').value = data.contact_phone || '';
                     document.getElementById('edit_doc_k8').value = data.doc_k8 || '';
                     document.getElementById('edit_doc_pher').value = data.doc_pher || '';
-                    document.getElementById('edit_doc_lab_send').value = data.doc_lab_send || '';
 
                     // Datepicker values
                     setFpValue(editLabSendFp, 'edit_lab_send_date', data.lab_send_date);
