@@ -1089,7 +1089,7 @@
                         <div class="icon-box ic-rose"><span class="material-symbols-outlined">query_stats</span></div>
                         <h4>NTIP-Report</h4>
                     </a>
-                    <a href="http://192.168.1.20/kumhosnapapi" target="_blank" class="service-card card-teal" data-network="lan" data-keywords="api_nap-lab nap-lab nap lab แล็บ ชันสูตร">
+                    <a href="http://192.168.1.20/Chiangsaen_Lab" target="_blank" class="service-card card-teal" data-network="lan" data-keywords="api_nap-lab nap-lab nap lab แล็บ ชันสูตร">
                         <span class="badge-network badge-lan">LAN</span>
                         <div class="icon-box ic-teal"><span class="material-symbols-outlined">biotech</span></div>
                         <h4>API_Nap-LAB</h4>
