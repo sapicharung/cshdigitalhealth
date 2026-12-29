@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\BloodAlcRecord;
+use App\Services\MophNotifyService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Auth;
@@ -375,5 +376,50 @@ class BloodAlcController extends Controller
             }
             fclose($fp);
         }, 200, $headers);
+    }
+
+    /**
+     * Preview MOPH Notify summary message for Blood Alcohol.
+     */
+    public function notifyPreview(Request $request, MophNotifyService $notifyService)
+    {
+        $reportDate = $request->query('date') ?: null;
+        $startDate = $request->query('start') ?: null;
+        $endDate = $request->query('end') ?: null;
+
+        $summary = $notifyService->buildBloodAlcSummaryData($reportDate, $startDate, $endDate);
+        $message = $notifyService->formatBloodAlcSummaryMessage($summary);
+
+        return response()->json([
+            'success' => true,
+            'message' => $message,
+            'summary' => $summary,
+        ]);
+    }
+
+    /**
+     * Manually send MOPH Notify summary message for Blood Alcohol.
+     */
+    public function notifySend(Request $request, MophNotifyService $notifyService)
+    {
+        $reportDate = $request->input('date') ?: null;
+        $startDate = $request->input('start') ?: null;
+        $endDate = $request->input('end') ?: null;
+
+        $result = $notifyService->sendBloodAlcSummary($reportDate, $startDate, $endDate);
+
+        if ($result['success']) {
+            return response()->json([
+                'success' => true,
+                'notice' => 'ส่งข้อความแจ้งเตือน MOPH Notify เรียบร้อยแล้ว',
+                'message' => $result['message'],
+            ]);
+        }
+
+        return response()->json([
+            'success' => false,
+            'error' => $result['error'] ?? 'ส่งข้อความไม่สำเร็จ',
+            'message' => $result['message'] ?? '',
+        ], 422);
     }
 }

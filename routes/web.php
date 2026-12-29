@@ -113,6 +113,12 @@ Route::prefix('blood-alc')->group(function () {
     Route::get('/export', [BloodAlcController::class, 'export'])
         ->middleware('auth')
         ->name('blood-alc.export');
+    Route::get('/notify-preview', [BloodAlcController::class, 'notifyPreview'])
+        ->middleware('auth')
+        ->name('blood-alc.notify-preview');
+    Route::post('/notify-send', [BloodAlcController::class, 'notifySend'])
+        ->middleware('auth')
+        ->name('blood-alc.notify-send');
     Route::get('/lookup-patient', [BloodAlcController::class, 'lookupPatient'])->name('blood-alc.lookup-patient');
     Route::get('/{id}', [BloodAlcController::class, 'show'])->name('blood-alc.show');
     Route::put('/{id}', [BloodAlcController::class, 'update'])->name('blood-alc.update');

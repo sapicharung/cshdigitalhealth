@@ -852,6 +852,11 @@
             </a>
 
             @auth
+                <button type="button" class="btn btn-outline" onclick="openMophNotifyModal()" title="ดูตัวอย่างและส่งข้อความแจ้งเตือน MOPH Notify (อัตโนมัติทุกวัน 07:30, 15:30, 23:30)" style="color: #0369A1; border-color: #BAE6FD; background: #F0F9FF;">
+                    <span class="material-symbols-outlined" style="font-size: 18px; color: #0284C7;">notifications_active</span>
+                    <span>MOPH Notify</span>
+                </button>
+
                 <a href="{{ route('blood-alc.export', request()->query()) }}" class="btn btn-success" title="ส่งออกข้อมูลเป็นไฟล์ Excel (.csv)">
                     <span class="material-symbols-outlined" style="font-size: 18px;">table_view</span>
                     <span>ส่งออก Excel</span>
@@ -2189,6 +2194,116 @@
             const dirLabel = dir === 'desc' ? 'มากไปน้อย ↓' : 'น้อยไปมาก ↑';
             showSortToast(`เรียงตาม "${thTitle}" (${dirLabel})`);
         }
+
+        // --- MOPH Notify Preview & Manual Send ---
+        async function openMophNotifyModal() {
+            const modal = document.getElementById('mophNotifyModal');
+            const previewEl = document.getElementById('mophNotifyPreview');
+            const statusEl = document.getElementById('mophNotifyStatus');
+            const sendBtn = document.getElementById('btnSendMophNotify');
+
+            if (!modal) return;
+            modal.style.display = 'flex';
+            previewEl.textContent = 'กำลังโหลดตัวอย่างข้อความ...';
+            statusEl.style.display = 'none';
+            sendBtn.disabled = true;
+
+            try {
+                const res = await fetch('{{ route("blood-alc.notify-preview") }}', {
+                    headers: { 'Accept': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    previewEl.textContent = data.message;
+                    sendBtn.disabled = false;
+                } else {
+                    previewEl.textContent = 'ไม่สามารถโหลดตัวอย่างข้อความได้';
+                }
+            } catch (err) {
+                previewEl.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์';
+            }
+        }
+
+        function closeMophNotifyModal() {
+            const modal = document.getElementById('mophNotifyModal');
+            if (modal) modal.style.display = 'none';
+        }
+
+        async function sendMophNotifyNow() {
+            const sendBtn = document.getElementById('btnSendMophNotify');
+            const statusEl = document.getElementById('mophNotifyStatus');
+            const originalHtml = sendBtn.innerHTML;
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size: 18px;">hourglass_top</span> กำลังส่ง...';
+            statusEl.style.display = 'none';
+
+            try {
+                const res = await fetch('{{ route("blood-alc.notify-send") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({})
+                });
+                const data = await res.json();
+
+                statusEl.style.display = 'block';
+                if (res.ok && data.success) {
+                    statusEl.style.background = '#ECFDF5';
+                    statusEl.style.color = '#065F46';
+                    statusEl.style.border = '1px solid #A7F3D0';
+                    statusEl.textContent = '✅ ' + (data.notice || 'ส่งข้อความแจ้งเตือน MOPH Notify เรียบร้อยแล้ว');
+                } else {
+                    statusEl.style.background = '#FEF2F2';
+                    statusEl.style.color = '#991B1B';
+                    statusEl.style.border = '1px solid #FECACA';
+                    statusEl.textContent = '❌ ' + (data.error || 'ส่งข้อความไม่สำเร็จ');
+                }
+            } catch (err) {
+                statusEl.style.display = 'block';
+                statusEl.style.background = '#FEF2F2';
+                statusEl.style.color = '#991B1B';
+                statusEl.style.border = '1px solid #FECACA';
+                statusEl.textContent = '❌ เกิดข้อผิดพลาดในการเชื่อมต่อ: ' + err.message;
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = originalHtml;
+            }
+        }
     </script>
+
+    @auth
+    <!-- MOPH Notify Modal -->
+    <div id="mophNotifyModal" class="modal-backdrop" onclick="if(event.target === this) closeMophNotifyModal()">
+        <div class="modal-dialog" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3 style="display: flex; align-items: center; gap: 8px;">
+                    <span class="material-symbols-outlined" style="color: #0284C7;">notifications_active</span>
+                    <span>แจ้งเตือน MOPH Notify (Blood Alc.)</span>
+                </h3>
+                <button type="button" class="modal-close" onclick="closeMophNotifyModal()">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body" style="padding: 1.25rem 1.5rem;">
+                <p style="font-size: 0.85rem; color: #475569; margin-bottom: 0.75rem;">
+                    ระบบตั้งเวลาส่งอัตโนมัติทุกวันเวลา <strong>07:30, 15:30 และ 23:30 น.</strong> ตัวอย่างข้อความที่จะส่ง:
+                </p>
+                <pre id="mophNotifyPreview" style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 14px; font-family: 'Prompt', sans-serif; font-size: 0.9rem; line-height: 1.65; white-space: pre-wrap; color: #0F172A; margin: 0;">กำลังโหลด...</pre>
+                <div id="mophNotifyStatus" style="display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 500;"></div>
+            </div>
+            <div class="modal-footer" style="display: flex; justify-content: flex-end; gap: 10px; padding: 1rem 1.5rem; border-top: 1px solid #E2E8F0;">
+                <button type="button" class="btn btn-outline" onclick="closeMophNotifyModal()">ปิด</button>
+                <button type="button" id="btnSendMophNotify" class="btn btn-primary" onclick="sendMophNotifyNow()" style="background: #0284C7;">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">send</span>
+                    <span>ส่งแจ้งเตือนทันที</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    @endauth
 </body>
 </html>
