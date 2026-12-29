@@ -133,8 +133,10 @@ class MophNotifyService
             ->whereDate('test_date', '<=', $end->toDateString())
             ->count();
 
-        // 3. ค้างส่งใบ ค.8 (doc_k8 ไม่ใช่ 'มี')
+        // 3. ค้างส่งใบ ค.8 ในช่วงวันที่กำหนด (doc_k8 ไม่ใช่ 'มี')
         $pendingK8Records = BloodAlcRecord::where($activeScope)
+            ->whereDate('test_date', '>=', $start->toDateString())
+            ->whereDate('test_date', '<=', $end->toDateString())
             ->where(function ($q) {
                 $q->whereNull('doc_k8')
                     ->orWhere('doc_k8', '')
@@ -143,8 +145,10 @@ class MophNotifyService
             ->orderByRaw('test_date IS NULL, test_date DESC, id DESC')
             ->get(['id', 'hn', 'patient_name', 'test_date']);
 
-        // 4. ค้างส่งใบ pher (doc_pher ไม่ใช่ 'มี')
+        // 4. ค้างส่งใบ pher ในช่วงวันที่กำหนด (doc_pher ไม่ใช่ 'มี')
         $pendingPherRecords = BloodAlcRecord::where($activeScope)
+            ->whereDate('test_date', '>=', $start->toDateString())
+            ->whereDate('test_date', '<=', $end->toDateString())
             ->where(function ($q) {
                 $q->whereNull('doc_pher')
                     ->orWhere('doc_pher', '')
